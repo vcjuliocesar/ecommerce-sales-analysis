@@ -89,6 +89,22 @@ ORDER BY row_count DESC;
 
 -- E04. Identify primary keys.
 
+SELECT
+  tc.table_schema,
+  tc.table_name,
+  tc.constraint_name,
+  kc.column_name,
+  kc.ordinal_position
+FROM information_schema.table_constraints tc
+JOIN information_schema.key_column_usage kc	
+	ON kc.table_schema = tc.table_schema 
+  AND kc.constraint_name = tc.constraint_name
+  AND kc.table_name = tc.table_name
+  AND kc.constraint_schema = tc.constraint_schema
+WHERE tc.table_schema = 'public'
+  AND tc.constraint_type = 'PRIMARY KEY'
+ORDER BY tc.table_name, kc.ordinal_position;
+
 
 -- E05. Identify foreign keys.
 
