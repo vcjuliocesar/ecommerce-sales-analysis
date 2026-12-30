@@ -35,7 +35,57 @@ WHERE c.table_schema = 'public'
 ORDER BY c.table_name, c.ordinal_position;
 
 -- E03. Count records by table.
+SELECT 'category' AS table_name, COUNT(*) AS row_count FROM public.category
 
+UNION ALL
+
+SELECT 'customer', COUNT(*) FROM public.customer
+
+UNION ALL
+
+SELECT 'customercustomerdemographic', COUNT(*) FROM public.customercustomerdemographic
+
+UNION ALL
+
+SELECT 'customerdemographic', COUNT(*) FROM public.customerdemographic
+
+UNION ALL
+
+SELECT 'employee', COUNT(*) FROM public.employee
+
+UNION ALL
+
+SELECT 'employeeterritory', COUNT(*) FROM public.employeeterritory
+
+UNION ALL
+
+SELECT 'orderdetail', COUNT(*) FROM public.orderdetail
+
+UNION ALL
+
+SELECT 'product', COUNT(*) FROM public.product
+
+UNION ALL
+
+SELECT 'region', COUNT(*) FROM public.region
+
+UNION ALL
+
+SELECT 'salesorder', COUNT(*) FROM public.salesorder
+
+UNION ALL
+
+SELECT 'shipper', COUNT(*) FROM public.shipper
+
+UNION ALL
+
+SELECT 'supplier', COUNT(*) FROM public.supplier
+
+UNION ALL
+
+SELECT 'territory', COUNT(*) FROM public.territory
+
+ORDER BY row_count DESC;
 
 -- E04. Identify primary keys.
 
