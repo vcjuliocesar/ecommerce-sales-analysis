@@ -87,6 +87,7 @@ SELECT 'territory', COUNT(*) FROM public.territory
 
 ORDER BY row_count DESC;
 
+
 -- E04. Identify primary keys.
 
 SELECT
@@ -106,7 +107,16 @@ WHERE tc.table_schema = 'public'
 ORDER BY tc.table_name, kc.ordinal_position;
 
 
+
 -- E05. Identify foreign keys.
+
+-- E05.2 Detect orphan records.
+SELECT od.orderid,od.productid 
+FROM orderdetail od
+LEFT JOIN salesorder so
+	ON od.orderid = so.orderid
+WHERE so.orderid IS NULL AND od.orderid IS NOT NULL;
+
 
 
 -- E06. Determine the sales date range.
