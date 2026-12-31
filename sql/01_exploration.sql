@@ -111,11 +111,68 @@ ORDER BY tc.table_name, kc.ordinal_position;
 -- E05. Identify foreign keys.
 
 -- E05.2 Detect orphan records.
+
 SELECT od.orderid,od.productid 
 FROM orderdetail od
 LEFT JOIN salesorder so
 	ON od.orderid = so.orderid
 WHERE so.orderid IS NULL AND od.orderid IS NOT NULL;
+
+-- E05.3 — Reference integrity report
+
+SELECT 
+	'orderdetail → salesorder' AS relationship,
+	COUNT(*) AS orphan_count
+FROM orderdetail od
+LEFT JOIN salesorder so
+	ON od.orderid = so.orderid
+WHERE so.orderid IS NULL 
+	AND od.orderid IS NOT NULL
+
+UNION ALL
+
+SELECT 
+	'orderdetail → product',
+	COUNT(*)
+FROM orderdetail od
+LEFT JOIN product p
+	ON od.productid = p.productid
+WHERE p.productid IS NULL 
+	AND od.productid IS NOT NULL
+
+UNION ALL
+
+SELECT 
+	'salesorder → customer',
+	COUNT(*)
+FROM salesorder so
+LEFT JOIN customer c
+	ON so.custid = c.custid
+WHERE c.custid IS NULL 
+	AND so.custid IS NOT NULL
+
+UNION ALL
+
+SELECT 
+	'product → category',
+	COUNT(*)
+FROM product p
+LEFT JOIN category c
+	ON p.categoryid = c.categoryid  
+WHERE c.categoryid IS NULL 
+	AND p.categoryid  IS NOT NULL
+
+UNION ALL
+
+SELECT 
+	'product → supplier',
+	COUNT(*)
+FROM product p
+LEFT JOIN supplier s
+	ON p.supplierid = s.supplierid  
+WHERE s.supplierid IS NULL 
+	AND p.supplierid  IS NOT NULL
+ORDER BY orphan_count DESC;
 
 
 
